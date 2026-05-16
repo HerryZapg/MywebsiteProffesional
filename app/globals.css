@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-950 text-slate-200 antialiased;
+}
+
+::selection {
+  @apply bg-accent/30 text-white;
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-glow via-white to-signal bg-clip-text text-transparent;
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(
+        135deg,
+        rgba(45, 212, 191, 0.5),
+        rgba(167, 139, 250, 0.35)
+      )
+      1;
+  }
+
+  .glass {
+    @apply border border-white/10 bg-white/[0.03] backdrop-blur-xl;
+  }
+
+  .glow-line {
+    box-shadow: 0 0 40px -10px rgba(45, 212, 191, 0.35);
+  }
+}
